@@ -27,3 +27,29 @@
 - Added missing `ProjectStatus` import to `ProjectProfileService`.
 - Corrected enum case `UserRole::PM` → `UserRole::ProjectManager` in tests.
 **Commit:** `60d9438 WK1-USERS-PROJECTS: implement Users & Roles (A) and Projects (B)`
+
+## Session 3 — Week 2: Backlog (C) and Board (D) (feat/backlog-board)
+**Goal:** Implement backlog items with Epic/Story/Task/Bug types, drag-and-drop reordering, Kanban board with WIP limits, status transition timestamps, status history, and item blocking.
+**What the agent did:**
+- Enums: `ItemType`, `ItemPriority`, `ItemStatus`
+- Migrations: `backlog_items` (key, type, title, story_points, status, assignee, position, started_at, done_at, reopened_count), `board_columns` (wip_limit), `item_status_history`, `item_blocks`
+- Models: `BacklogItem` (epic/children/assignee/activeBlock relations, `ageInStatusWorkingDays()`, `daysBlocked()`), `ItemStatusHistory`, `ItemBlock`, `BoardColumn`; added `backlogItems()`/`boardColumns()` to `Project`
+- Services: `ItemOrderService` (reorder), `BoardService` (moveToStatus with started_at/done_at/reopened_count, WIP limit checks), `ItemBlockingService` (block/unblock)
+- Policy: `BacklogItemPolicy` (create/update = PM/Admin; view = project member; updateStatus = member for board drag)
+- Form requests: `BacklogItemStoreRequest`, `BacklogItemUpdateRequest`, `ItemOrderRequest`, `ItemMoveRequest`, `ItemBlockRequest`, `ItemUnblockRequest`
+- Controllers: `BacklogItemsController` (thin, CRUD + reorder + move + block/unblock), `BoardController`
+- Routes: backlog and board routes nested under `/projects/{project}`
+- Views: backlog index/create/show/edit (HTML5 drag-drop reorder), board Kanban (columns with WIP limit highlighting)
+- Factory + seeder: `BacklogItemFactory`; `DatabaseSeeder` extended with board columns + sample items per project
+- Tests: `BacklogTest` (8), `BoardTest` (7) = 14 new tests; total 45/45 passing
+- Ran Pint before commit; `php artisan test` = 45/45 passing; Pint clean
+**What I fixed/rejected:**
+- `agy /planning` could not run unattended (interactive Google sign-in required); planning done manually.
+- Merged `feat/users-and-projects` into `feat/backlog-board` since Week 2 builds on Week 1 code.
+- Fixed missing `type` column in `backlog_items` migration; added to model fillable/casts.
+- Changed `ItemBlock` from polymorphic (`MorphOneOrMany`/`blockable_id`) to standard FK (`backlog_item_id`/`HasOne`/`HasMany`) since blocks only apply to backlog items.
+- Added `$table->timestamps()` to `item_blocks` and `item_status_history` migrations (Eloquent requires them).
+- Used `Rule::unique()->where('project_id', ...)` instead of string-based unique rule (string format caused parsing errors).
+- Converted string status from form request to `ItemStatus` enum via `ItemStatus::from()` in controller.
+- `ItemStatus::from()` in controller.
+**Commit:** `WK2-BACKLOG-BOARD: implement Backlog (C) and Board (D)` (36 files, +2247/-42)
