@@ -76,4 +76,4 @@
 - `ValidationException` in `SprintService::start()` built with `withMessages()` instead of a raw array.
 - `agy /planning` could not run unattended (interactive Google sign-in required); planning done manually.
 - `pdo_sqlite` loaded at runtime via `php -d extension=pdo_sqlite -d extension=sqlite3`.
-**Commit:** pending
+**Commit:** pending (to be filled after commit)
