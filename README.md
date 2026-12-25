@@ -48,9 +48,9 @@ For PostgreSQL instead of SQLite, edit `.env` before step 4:
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
-DB_DATABASE=laravel
-DB_USERNAME=root
-DB_PASSWORD=
+DB_DATABASE=postgres
+DB_USERNAME=postgres
+DB_PASSWORD=123456789
 ```
 
 All migrations use portable column types and run unchanged on SQLite or PostgreSQL.
