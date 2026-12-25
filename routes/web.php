@@ -14,7 +14,15 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $user = auth()->user();
+
+    if ($user->seesAllProjects()) {
+        $projects = \App\Models\Project::latest()->get();
+    } else {
+        $projects = $user->projects()->latest()->get();
+    }
+
+    return view('dashboard', compact('projects'));
 })->middleware(['auth'])->name('dashboard');
 
 // Authentication (guest only, except logout).
