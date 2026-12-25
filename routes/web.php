@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\AttentionFeedController;
 use App\Http\Controllers\BacklogItemsController;
 use App\Http\Controllers\BoardController;
+use App\Http\Controllers\BugReportsController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SprintsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -51,4 +54,29 @@ Route::middleware(['auth'])->group(function () {
 
     // Board (authenticated).
     Route::get('/projects/{project}/board', [BoardController::class, 'index'])->name('board.index');
+
+    // Sprints (authenticated).
+    Route::get('/projects/{project}/sprints', [SprintsController::class, 'index'])->name('sprints.index');
+    Route::get('/projects/{project}/sprints/create', [SprintsController::class, 'create'])->name('sprints.create');
+    Route::post('/projects/{project}/sprints', [SprintsController::class, 'store'])->name('sprints.store');
+    Route::get('/projects/{project}/sprints/{sprint}', [SprintsController::class, 'show'])->name('sprints.show');
+    Route::get('/projects/{project}/sprints/{sprint}/edit', [SprintsController::class, 'edit'])->name('sprints.edit');
+    Route::patch('/projects/{project}/sprints/{sprint}', [SprintsController::class, 'update'])->name('sprints.update');
+    Route::post('/projects/{project}/sprints/{sprint}/start', [SprintsController::class, 'start'])->name('sprints.start');
+    Route::post('/projects/{project}/sprints/{sprint}/complete', [SprintsController::class, 'complete'])->name('sprints.complete');
+    Route::delete('/projects/{project}/sprints/{sprint}', [SprintsController::class, 'destroy'])->name('sprints.destroy');
+    Route::post('/projects/{project}/sprints/{sprint}/add-item', [SprintsController::class, 'addItem'])->name('sprints.add-item');
+    Route::delete('/projects/{project}/sprints/{sprint}/remove-item/{backlogItem}', [SprintsController::class, 'removeItem'])->name('sprints.remove-item');
+
+    // Bug reports (authenticated).
+    Route::get('/projects/{project}/bugs', [BugReportsController::class, 'index'])->name('bugs.index');
+    Route::get('/projects/{project}/bugs/create', [BugReportsController::class, 'create'])->name('bugs.create');
+    Route::post('/projects/{project}/bugs', [BugReportsController::class, 'store'])->name('bugs.store');
+    Route::get('/projects/{project}/bugs/{bug}', [BugReportsController::class, 'show'])->name('bugs.show');
+    Route::get('/projects/{project}/bugs/{bug}/edit', [BugReportsController::class, 'edit'])->name('bugs.edit');
+    Route::patch('/projects/{project}/bugs/{bug}', [BugReportsController::class, 'update'])->name('bugs.update');
+    Route::delete('/projects/{project}/bugs/{bug}', [BugReportsController::class, 'destroy'])->name('bugs.destroy');
+
+    // Attention feed (authenticated).
+    Route::get('/attention-feed', [AttentionFeedController::class, 'index'])->name('attention-feed.index');
 });

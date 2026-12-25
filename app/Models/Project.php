@@ -85,4 +85,28 @@ class Project extends Model
     {
         return $this->profile === ProjectProfile::Lite;
     }
+
+    /**
+     * The sprints of this project.
+     */
+    public function sprints(): HasMany
+    {
+        return $this->hasMany(Sprint::class)->orderBy('start_date', 'asc');
+    }
+
+    /**
+     * The bug reports of this project.
+     */
+    public function bugReports(): HasMany
+    {
+        return $this->hasMany(BugReport::class)->orderBy('created_at', 'desc');
+    }
+
+    /**
+     * The currently active sprint, if any.
+     */
+    public function activeSprint()
+    {
+        return $this->sprints()->where('state', 'active')->first();
+    }
 }

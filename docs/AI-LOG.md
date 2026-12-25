@@ -53,3 +53,27 @@
 - Converted string status from form request to `ItemStatus` enum via `ItemStatus::from()` in controller.
 - `ItemStatus::from()` in controller.
 **Commit:** `WK2-BACKLOG-BOARD: implement Backlog (C) and Board (D)` (36 files, +2247/-42)
+
+## Session 4 — Week 3: Sprints (E), Bug reports (F), Attention Feed extension (feat/sprints-bugs-extension)
+**Goal:** Implement sprints with start/complete lifecycle and one active sprint per project, bug reports with severity-based routing, attention feed (blocked > 3 days, WIP exceeded, open S1 bugs), plus Blade views, seeders, and tests.
+**What the agent did:**
+- Enums: `SprintState`, `BugSeverity`, `BugWhereFound` (with labels/badge classes)
+- Migrations: `sprints`, `sprint_backlog_item`, `bug_reports`, `add sprint_id to backlog_items` (SQLite dev / PostgreSQL-compatible)
+- Models: `Sprint` (items pivot, bugReports, `totalPoints()`, `unassignedItems()`, `isReadOnly()`), `BugReport` (severity/where_found casts, `isS1/isS2/isS3OrS4/isOpen`); `Project` (`sprints()`, `bugReports()`, `activeSprint()`); `BacklogItem` (`sprint()` relation, `sprint_id` fillable)
+- Services: `SprintService` (create/start/complete/delete/addItem/removeItem, no-overlap validation, start checklist), `BugReportService` (routeBug by severity, `notificationSummary()`), `AttentionFeedService` (blocked > 3 working days, WIP exceeded, open S1 bugs, cross-project feed)
+- Policies: `SprintPolicy`, `BugReportPolicy`; notification: `BugReportNotification` (database channel)
+- Form requests: `SprintStoreRequest`, `SprintUpdateRequest`, `BugReportStoreRequest`
+- Controllers: `SprintsController`, `BugReportsController`, `AttentionFeedController` (thin; service exceptions surfaced as validation/session errors)
+- Routes: sprints and bugs nested under `/projects/{project}`, plus `/attention-feed`
+- Views: `sprints` (index/create/show/edit with start checklist, add/remove item, complete), `bugs` (index/create/show/edit with notification preview), `attention-feed/index`; layout badge styles
+- Factories + seeders: `SprintFactory`, `BugReportFactory`; `DatabaseSeeder` extended with sprints and bug reports per project (`migrate:fresh --seed` verified)
+- Tests: `SprintTest` (10), `BugReportTest` (9), `AttentionFeedTest` (8) = 28 new; total 73/73 passing
+- Ran `migrate:fresh --seed` (OK), Pint (clean), full suite (73/73 passing)
+**What I fixed/rejected:**
+- `DatabaseSeeder` was missing `use App\Enums\BugWhereFound;` — seeder failed until the import was added.
+- `SprintPolicy::create` / `BugReportPolicy::create` need a `$project` argument, so views/controllers now pass the project instance instead of the class string.
+- `BugReportService::shiftPositionsDown()` was re-incrementing the item moved to position 1; now excludes it.
+- `ValidationException` in `SprintService::start()` built with `withMessages()` instead of a raw array.
+- `agy /planning` could not run unattended (interactive Google sign-in required); planning done manually.
+- `pdo_sqlite` loaded at runtime via `php -d extension=pdo_sqlite -d extension=sqlite3`.
+**Commit:** pending

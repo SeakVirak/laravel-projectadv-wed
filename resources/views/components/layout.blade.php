@@ -41,6 +41,13 @@
         .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
         .badge-draft { background: #e5e7eb; color: #374151; }
         .badge-active { background: #dcfce7; color: #166534; }
+        .badge-sprint-planned { background: #e5e7eb; color: #374151; }
+        .badge-sprint-active { background: #dcfce7; color: #166534; }
+        .badge-sprint-completed { background: #9ca3af; color: #111827; }
+        .badge-severity-s1 { background: #fee2e2; color: #991b1b; }
+        .badge-severity-s2 { background: #fed7aa; color: #9a3412; }
+        .badge-severity-s3 { background: #fef3c7; color: #92400e; }
+        .badge-severity-s4 { background: #d1fae5; color: #065f46; }
         .badge-criticality-high { background: #fecaca; color: #991b1b; }
         .badge-criticality-medium { background: #fed7aa; color: #9a3412; }
         .badge-criticality-low { background: #d1fae5; color: #065f46; }

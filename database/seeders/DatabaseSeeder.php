@@ -2,16 +2,22 @@
 
 namespace Database\Seeders;
 
+use App\Enums\BugSeverity;
+use App\Enums\BugWhereFound;
 use App\Enums\ItemPriority;
 use App\Enums\ItemStatus;
 use App\Enums\ItemType;
+use App\Enums\SprintState;
 use App\Enums\UserRole;
 use App\Models\BacklogItem;
 use App\Models\BoardColumn;
+use App\Models\BugReport;
 use App\Models\Project;
+use App\Models\Sprint;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
@@ -155,6 +161,51 @@ class DatabaseSeeder extends Seeder
             'status' => ItemStatus::Review->value,
             'assignee_id' => $members[0]->id,
             'position' => 4,
+            'created_by' => $createdBy->id,
+        ]);
+
+        // Sample sprint.
+        $start = Carbon::parse('next monday');
+        $end = (clone $start)->modify('+2 weeks');
+        $sprint = Sprint::create([
+            'project_id' => $project->id,
+            'name' => 'Sprint 1',
+            'goal' => 'Deliver core features.',
+            'start_date' => $start->format('Y-m-d'),
+            'end_date' => $end->format('Y-m-d'),
+            'state' => SprintState::Planned->value,
+            'capacity' => 30,
+            'capacity_note' => null,
+            'created_by' => $createdBy->id,
+        ]);
+
+        // Add some items to the sprint.
+        $sprint->items()->attach([$epic->id, BacklogItem::where('project_id', $project->id)->where('key', $key.'-2')->first()->id]);
+
+        // Sample bug reports.
+        BugReport::create([
+            'project_id' => $project->id,
+            'title' => 'Login page crashes on Safari',
+            'severity' => BugSeverity::S1->value,
+            'where_found' => BugWhereFound::Production->value,
+            'steps' => 'Open login page on Safari and submit.',
+            'expected_result' => 'User is logged in.',
+            'actual_result' => 'Page crashes with a JavaScript error.',
+            'related_item_id' => BacklogItem::where('project_id', $project->id)->where('key', $key.'-2')->first()->id,
+            'status' => 'open',
+            'created_by' => $createdBy->id,
+        ]);
+
+        BugReport::create([
+            'project_id' => $project->id,
+            'title' => 'Minor typo on dashboard',
+            'severity' => BugSeverity::S4->value,
+            'where_found' => BugWhereFound::Staging->value,
+            'steps' => 'Navigate to dashboard.',
+            'expected_result' => 'No typos.',
+            'actual_result' => 'Welcome message has a typo.',
+            'related_item_id' => null,
+            'status' => 'open',
             'created_by' => $createdBy->id,
         ]);
     }

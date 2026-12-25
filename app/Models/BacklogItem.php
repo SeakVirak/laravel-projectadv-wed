@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'project_id', 'epic_id', 'type', 'key', 'title', 'description', 'acceptance_criteria',
-    'story_points', 'priority', 'status', 'assignee_id', 'position', 'started_at',
-    'done_at', 'reopened_count', 'created_by',
+    'story_points', 'priority', 'status', 'assignee_id', 'position', 'sprint_id',
+    'started_at', 'done_at', 'reopened_count', 'created_by',
 ])]
 class BacklogItem extends Model
 {
@@ -77,6 +77,14 @@ class BacklogItem extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * The sprint this item is assigned to (nullable).
+     */
+    public function sprint(): BelongsTo
+    {
+        return $this->belongsTo(Sprint::class);
     }
 
     /**
