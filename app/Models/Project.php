@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'key', 'name', 'objective', 'team_size', 'duration_weeks',
@@ -51,6 +52,22 @@ class Project extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * The backlog items in this project.
+     */
+    public function backlogItems(): HasMany
+    {
+        return $this->hasMany(BacklogItem::class)->orderBy('position', 'asc');
+    }
+
+    /**
+     * The board columns (with WIP limits) for this project.
+     */
+    public function boardColumns(): HasMany
+    {
+        return $this->hasMany(BoardColumn::class)->orderBy('position', 'asc');
     }
 
     /**
