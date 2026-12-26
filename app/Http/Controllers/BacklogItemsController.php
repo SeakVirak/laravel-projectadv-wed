@@ -31,7 +31,7 @@ class BacklogItemsController extends Controller
      */
     public function index(Project $project): View
     {
-        abort_unless(auth()->user()->can('viewAny', BacklogItem::class), 403);
+        abort_unless(auth()->user()->can('view', $project), 403);
 
         $items = $project->backlogItems()->with(['epic', 'assignee', 'createdBy', 'activeBlock'])->get();
 

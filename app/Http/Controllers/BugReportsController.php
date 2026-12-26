@@ -21,7 +21,7 @@ class BugReportsController extends Controller
      */
     public function index(Project $project): View
     {
-        abort_unless(auth()->user()->can('viewAny', BugReport::class), 403);
+        abort_unless(auth()->user()->can('view', $project), 403);
 
         $bugs = $project->bugReports()->with('relatedItem', 'createdBy')->get();
 

@@ -23,7 +23,7 @@ class SprintsController extends Controller
      */
     public function index(Project $project): View
     {
-        abort_unless(auth()->user()->can('viewAny', Sprint::class), 403);
+        abort_unless(auth()->user()->can('view', $project), 403);
 
         $sprints = $project->sprints()->withCount('items')->get();
 

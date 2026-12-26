@@ -10,6 +10,7 @@ use App\Models\BacklogItem;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BacklogTest extends TestCase
@@ -192,5 +193,31 @@ class BacklogTest extends TestCase
 
         $this->assertSame(ItemStatus::InProgress->value, $item->fresh()->status->value);
         $this->assertNotNull($item->fresh()->started_at);
+    }
+
+    public function test_non_member_cannot_view_backlog(): void
+    {
+        $dev = $this->roleUser(UserRole::Developer);
+        $pm = $this->roleUser(UserRole::ProjectManager);
+        $project = $this->createProject([], $pm);
+
+        $this->actingAs($dev);
+
+        $this->get(route('backlog.index', $project))->assertStatus(403);
+    }
+
+    public function test_pm_can_view_backlog_of_project_they_do_not_own(): void
+    {
+        $pm = $this->roleUser(UserRole::ProjectManager);
+        $otherPm = User::factory()->create([
+            'email' => 'other-pm-'.Str::random(6).'@example.com',
+            'password' => bcrypt('password'),
+            'role' => UserRole::ProjectManager->value,
+        ]);
+        $project = $this->createProject([], $otherPm);
+
+        $this->actingAs($pm);
+
+        $this->get(route('backlog.index', $project))->assertOk();
     }
 }

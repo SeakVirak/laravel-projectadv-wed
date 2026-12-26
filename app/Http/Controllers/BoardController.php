@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ItemStatus;
-use App\Models\BacklogItem;
 use App\Models\Project;
 use App\Services\BoardService;
 use Illuminate\View\View;
@@ -19,7 +18,7 @@ class BoardController extends Controller
      */
     public function index(Project $project): View
     {
-        abort_unless(auth()->user()->can('viewAny', BacklogItem::class), 403);
+        abort_unless(auth()->user()->can('view', $project), 403);
 
         $wipStatus = $this->board->columnWipStatus($project->id);
 
