@@ -20,13 +20,17 @@ class ProjectsController extends Controller
     /**
      * Display a listing of the projects visible to the user.
      */
-    public function index(): View
+    public function index(\Illuminate\Http\Request $request): View
     {
         $projects = $this->membership
             ->visibleProjects(auth()->user())
             ->with('users')
             ->latest()
             ->get();
+
+        if ($request->has('select_project')) {
+            $request->session()->flash('error', 'Select a project first.');
+        }
 
         return view('projects.index', compact('projects'));
     }

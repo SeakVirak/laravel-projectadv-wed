@@ -8,17 +8,18 @@
 
     <div class="card">
         @if ($projects->count())
-            <table>
-                <thead>
-                    <tr>
-                        <th class="col-key">Key</th>
-                        <th>Name</th>
-                        <th>Profile</th>
-                        <th>Criticality</th>
-                        <th>Status</th>
-                        <th class="col-actions">Actions</th>
-                    </tr>
-                </thead>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-key">Key</th>
+                            <th>Name</th>
+                            <th>Profile</th>
+                            <th>Criticality</th>
+                            <th>Status</th>
+                            <th class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     @foreach ($projects as $project)
                         <tr>
@@ -43,6 +44,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         @else
             <p class="empty">No projects visible to you.</p>
         @endif

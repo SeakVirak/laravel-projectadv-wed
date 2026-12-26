@@ -4,6 +4,7 @@
 
     @if (count($warnings))
         <div class="card">
+            <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -26,6 +27,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         </div>
     @else
         <p class="empty">All clear — no items need your attention right now.</p>

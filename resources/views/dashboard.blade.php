@@ -1,39 +1,39 @@
 <x-layout>
-    <h1>Dashboard</h1>
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Welcome back, <strong>{{ auth()->user()->name }}</strong>.</p>
+    </div>
+
     <div class="card">
-        <p>Signed in as <strong>{{ auth()->user()->name }}</strong> (<span class="role-badge">{{ auth()->user()->role->label() }}</span>).</p>
-        <p>{{ auth()->user()->canCreateProjects() ? 'You can create projects and sprints.' : 'You see only the projects you belong to.' }}</p>
+        <h2>{{ $greeting }}, <strong>{{ auth()->user()->name }}</strong>.</h2>
+        <p class="hint">{{ auth()->user()->role->label() }} · {{ $projects->count() }} project{{ $projects->count() !== 1 ? 's' : '' }} visible to you.</p>
     </div>
 
     <div class="card">
         <h2>Projects</h2>
         @if ($projects->count())
-            <table>
-                <thead>
-                    <tr>
-                        <th class="col-key">Key</th>
-                        <th>Name</th>
-                        <th>Profile</th>
-                        <th>Status</th>
-                        <th class="col-actions">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($projects as $project)
-                        <tr>
-                            <td><strong>{{ $project->key }}</strong></td>
-                            <td>{{ $project->name }}</td>
-                            <td>{{ $project->profile->label() }}</td>
-                            <td><span class="badge badge-{{ $project->status->value }}">{{ $project->status->label() }}</span></td>
-                            <td class="col-actions">
-                                <a href="{{ route('projects.show', $project) }}" class="btn btn-sm">View</a>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div class="card-grid">
+                @foreach ($projects as $project)
+                    <article class="card card--flat">
+                        <div class="card-project">
+                            <span class="card-key">{{ $project->key }}</span>
+                            <a href="{{ route('projects.show', $project) }}">{{ $project->name }}</a>
+                        </div>
+                        <p class="hint">{{ $project->profile->label() }} profile</p>
+                        <div class="card-actions">
+                            <span class="badge badge-{{ $project->status->value }}">{{ $project->status->label() }}</span>
+                            <a href="{{ route('projects.show', $project) }}" class="btn btn-sm">View</a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
         @else
-            <p class="empty">No projects visible to you.</p>
+            <div class="empty-state">
+                <p class="empty">No projects visible to you.</p>
+                @if (auth()->user()->can('create', App\Models\Project::class))
+                    <a href="{{ route('projects.create') }}" class="btn">+ New Project</a>
+                @endif
+            </div>
         @endif
     </div>
 </x-layout>

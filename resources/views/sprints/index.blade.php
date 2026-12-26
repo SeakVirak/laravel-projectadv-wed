@@ -10,6 +10,7 @@
 
     <div class="card">
         @if ($sprints->count())
+            <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -66,6 +67,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         @else
             <p class="empty">No sprints yet. Create one to start planning.</p>
         @endif

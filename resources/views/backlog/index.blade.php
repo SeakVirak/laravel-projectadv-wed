@@ -13,6 +13,7 @@
             <form id="reorder-form" method="POST" action="{{ route('backlog.reorder', $project) }}">
                 @csrf
                 <input type="hidden" name="order" id="order-input">
+                <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
@@ -46,6 +47,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             </form>
 
             <p class="hint">Drag rows to reorder. The order is saved automatically.</p>

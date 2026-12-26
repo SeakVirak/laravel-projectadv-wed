@@ -22,7 +22,10 @@ Route::get('/dashboard', function () {
         $projects = $user->projects()->latest()->get();
     }
 
-    return view('dashboard', compact('projects'));
+    $hour = now()->hour;
+    $greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+
+    return view('dashboard', compact('projects', 'greeting'));
 })->middleware(['auth'])->name('dashboard');
 
 // Authentication (guest only, except logout).

@@ -10,6 +10,7 @@
 
     <div class="card">
         @if ($bugs->count())
+            <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -62,6 +63,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         @else
             <p class="empty">No bug reports yet.</p>
         @endif
