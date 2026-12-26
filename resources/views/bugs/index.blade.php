@@ -1,8 +1,8 @@
 <x-layout>
     <h1>{{ $project->key }} — Bug Reports</h1>
+    <x-project-nav :project="$project" />
 
     <div class="actions">
-        <a href="{{ route('backlog.index', $project) }}" class="btn btn-secondary">Backlog</a>
         @if (auth()->user()->can('create', $project))
             <a href="{{ route('bugs.create', $project) }}" class="btn">+ Report Bug</a>
         @endif

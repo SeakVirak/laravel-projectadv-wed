@@ -1,5 +1,5 @@
 # Project Management System
-
+admin@example.com
 Laravel group project — backlog, Kanban board, sprints, bug reports, and an attention feed. Built by a 4–5 student team over 4 weeks.
 
 ```

@@ -1,8 +1,8 @@
 <x-layout>
     <h1>{{ $project->key }} — Backlog</h1>
+    <x-project-nav :project="$project" />
 
     <div class="actions">
-        <a href="{{ route('board.index', $project) }}" class="btn btn-secondary">Board</a>
         @if (auth()->user()->can('create', App\Models\BacklogItem::class))
             <a href="{{ route('backlog.create', $project) }}" class="btn">+ New Item</a>
         @endif

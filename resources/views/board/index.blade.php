@@ -1,9 +1,6 @@
 <x-layout>
     <h1>{{ $project->key }} — Board</h1>
-
-    <div class="actions">
-        <a href="{{ route('backlog.index', $project) }}" class="btn btn-secondary">Backlog</a>
-    </div>
+    <x-project-nav :project="$project" />
 
     <div class="card" style="margin-bottom: 0;">
         <h2 style="margin-top: 0;">WIP limits</h2>

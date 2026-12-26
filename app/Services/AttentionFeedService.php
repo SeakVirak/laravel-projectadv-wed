@@ -68,7 +68,7 @@ class AttentionFeedService
             ];
         }
 
-        usort($warnings, fn ($a, $b) => $this->severityRank($b) <=> $severityRank($a));
+        usort($warnings, fn ($a, $b) => $this->severityRank($b) <=> $this->severityRank($a));
 
         return $warnings;
     }
@@ -87,7 +87,7 @@ class AttentionFeedService
             $warnings = array_merge($warnings, $this->feedForProject($project, $user));
         }
 
-        usort($warnings, fn ($a, $b) => $this->severityRank($b) <=> $severityRank($a));
+        usort($warnings, fn ($a, $b) => $this->severityRank($b) <=> $this->severityRank($a));
 
         return $warnings;
     }

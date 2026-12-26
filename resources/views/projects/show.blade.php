@@ -1,5 +1,6 @@
 <x-layout>
     <h1>{{ $project->key }} — {{ $project->name }}</h1>
+    <x-project-nav :project="$project" />
 
     <div class="card">
         <p><strong>Objective:</strong> {{ $project->objective ?? '—' }}</p>

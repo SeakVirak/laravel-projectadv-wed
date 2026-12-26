@@ -1,8 +1,8 @@
 <x-layout>
     <h1>{{ $project->key }} — Sprints</h1>
+    <x-project-nav :project="$project" />
 
     <div class="actions">
-        <a href="{{ route('board.index', $project) }}" class="btn btn-secondary">Board</a>
         @if (auth()->user()->can('create', $project))
             <a href="{{ route('sprints.create', $project) }}" class="btn">+ New Sprint</a>
         @endif
